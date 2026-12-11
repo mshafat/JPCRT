@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jama'at Phone Call & Report Tracking System v4.2.3</title>
-    <!-- PWA Manifest Link -->
+    <title>Jama'at Phone Call & Report Tracking System v4.3.1</title>
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
@@ -16,22 +15,63 @@
             --info: #17a2b8;
             --light: #f8f9fa;
             --border: #cbd5e1;
-            --today-color: #2b6cb0; 
+            --today-color: #2b6cb0;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
         body { background-color: #f1f5f9; color: #334155; padding: 12px; }
         .container { max-width: 1450px; margin: 0 auto; background: #fff; padding: 15px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
         h1 { text-align: center; color: var(--primary); margin-bottom: 20px; font-size: 20px; border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
         .version-tag { font-size: 11px; color: #718096; text-align: center; margin-top: -15px; margin-bottom: 20px; font-weight: bold;}
-        
+
         .section { background: var(--light); padding: 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; }
         .section-title { font-weight: bold; color: var(--primary); display: flex; justify-content: space-between; align-items: center; font-size: 14px; flex-wrap: wrap; gap: 10px; }
-        
-        /* Accordion Style */
+
         .accordion-header { cursor: pointer; user-select: none; padding: 12px 15px; background: #eafeea; border: 1px solid #bdf1bd; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #1e4620; font-size: 13px; }
         .accordion-content { display: none; background: var(--light); padding: 15px; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; margin-top: -21px; margin-bottom: 20px; }
-        
-        /* Unified Sticky Controller Container */
+
+        /* === v4.3.1: 2-column layout for control panel (backup | dropbox) === */
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 15px;
+            align-items: stretch;
+        }
+        .control-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 100px;
+        }
+        .control-card.dbx-card {
+            background: linear-gradient(180deg, #f5faff 0%, #e6f2ff 100%);
+            border-color: #b3d9ff;
+        }
+        .control-card .card-title {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 13px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .control-card.dbx-card .card-title { color: #0050a0; border-bottom-color: #b3d9ff; }
+
+        .sync-status { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #e2e8f0; border-radius: 6px; font-size: 12px; font-weight: bold; }
+        .sync-status .dot { width: 10px; height: 10px; border-radius: 50%; background: #a0aec0; flex-shrink: 0; }
+        .sync-status .dot.online { background: var(--success); box-shadow: 0 0 6px var(--success); }
+        .sync-status .dot.syncing { background: var(--warning); animation: pulse 1s infinite; }
+        .sync-status .dot.error { background: var(--danger); }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .dbx-warn-box { background:#fff8e1; border:2px solid #ffc107; padding:12px; border-radius:8px; font-size:12px; line-height:1.6; color:#856404; }
+        .dbx-warn-box a { color:#0050a0; font-weight:bold; }
+
         .sticky-wrapper {
             position: -webkit-sticky;
             position: sticky;
@@ -44,66 +84,42 @@
             margin-bottom: 20px;
             padding: 12px;
         }
-        .sticky-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .sticky-divider {
-            height: 1px;
-            background: var(--border);
-            margin: 10px 0;
-        }
+        .sticky-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+        .sticky-divider { height: 1px; background: var(--border); margin: 10px 0; }
 
         .flex-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .form-control { display: flex; flex-direction: column; gap: 5px; }
         label { font-size: 12px; font-weight: 600; color: var(--secondary); }
         input, select, textarea { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: white; width: 100%;}
-        
+
         textarea { min-height: 55px; resize: none; overflow-y: hidden; line-height: 1.5; }
-        
-        /* Button Styles and Fixes */
+
         .btn { padding: 8px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; transition: all 0.2s; text-decoration: none; }
         .btn-primary { background: var(--primary); color: white; }
         .btn-success { background: var(--success); color: white; }
         .btn-danger { background: var(--danger); color: white; }
         .btn-warning { background: var(--warning); color: #212529; }
         .btn-info { background: var(--info); color: white; }
-        
         .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--secondary); }
-        
-        /* Text Color Lock on Selection/Active state */
+
         .btn-outline.active, .btn-outline:active, .btn-outline:focus { background: var(--primary) !important; color: white !important; border-color: var(--primary) !important; outline: none; }
         .btn-outline.btn-today { border-color: var(--today-color); color: var(--today-color); }
         .btn-outline.btn-today.active, .btn-outline.btn-today:active, .btn-outline.btn-today:focus { background: var(--today-color) !important; border-color: var(--today-color) !important; color: white !important; outline: none; }
-        
+
         .btn-sm { padding: 6px 10px; font-size: 12px; }
         .btn:hover { opacity: 0.9; transform: translateY(-1px); }
         .btn-outline:disabled { background: #e2e8f0; color: #a0aec0; border-color: #cbd5e1; cursor: not-allowed; transform: none; opacity: 0.7; }
 
-        /* Arrow Navigation Controller */
         .nav-arrow-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            width: 36px;
-            height: 36px;
-            font-size: 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
+            background: var(--primary); color: white; border: none; border-radius: 6px;
+            width: 36px; height: 36px; font-size: 16px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: background 0.2s;
         }
         .nav-arrow-btn:hover { background: #2c4d7c; }
 
-        .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: var(--primary); background: #e2e8f0; padding: 8px 12px; border-radius: 6px; cursor: pointer; margin-top: 15px;}
+        .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: var(--primary); background: #e2e8f0; padding: 8px 12px; border-radius: 6px; cursor: pointer; margin-top: 10px;}
         .checkbox-container input { width: 16px; height: 16px; cursor: pointer; }
 
-        /* KPI Layout Design */
         .kpi-container { display: grid; grid-template-columns: repeat(5, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
         .kpi-card { background: white; padding: 12px; border-radius: 8px; border-left: 5px solid var(--primary); box-shadow: 0 2px 4px rgb(0 0 0 / 0.05); text-align: center; }
         .kpi-card.success { border-left-color: var(--success); }
@@ -113,30 +129,16 @@
         .kpi-num { font-size: 18px; font-weight: bold; margin-top: 5px; }
         .kpi-title { font-size: 11px; font-weight: 600; color: var(--secondary); }
 
-        /* Compact Inline Filter Card inside Sticky Wrapper */
         .sticky-filter-card {
-            background: #e2e8f0;
-            padding: 4px 12px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: bold;
-            color: var(--primary);
-            font-size: 13px;
+            background: #e2e8f0; padding: 4px 12px; border-radius: 6px;
+            display: flex; align-items: center; gap: 10px; font-weight: bold;
+            color: var(--primary); font-size: 13px;
         }
 
-        /* Print Specific Filter Status Block */
         .print-filter-info-block {
-            display: none;
-            background: #f1f5f9;
-            border: 1px solid var(--border);
-            padding: 10px 14px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            font-size: 14px;
-            font-weight: bold;
-            color: var(--primary);
+            display: none; background: #f1f5f9; border: 1px solid var(--border);
+            padding: 10px 14px; border-radius: 6px; margin-bottom: 15px;
+            font-size: 14px; font-weight: bold; color: var(--primary);
             box-shadow: inset 3px 0 0 var(--primary);
         }
 
@@ -146,21 +148,20 @@
         th, td { padding: 12px 14px; border: 1px solid var(--border); vertical-align: top; }
         th { background: var(--primary); color: white; font-weight: 600; text-align: center; }
         tr:nth-child(even) { background: #f8fafc; }
-        
+
         .contact-info-block { line-height: 1.6; font-size: 13.5px; color: #1e293b; white-space: pre-line; word-break: break-word; }
         .status-select { font-weight: bold; padding: 6px; border-radius: 4px; width: 100%;}
         .status-select:disabled { background: #e2e8f0; color: #718096; cursor: not-allowed; opacity: 0.8; }
-        
+
         .log-container { font-size: 11px; color: #4a5568; line-height: 1.4; text-align: left; max-height: 65px; overflow-y: auto; background: #fff; padding: 4px; border: 1px dashed #cbd5e1; border-radius: 4px; margin-top: 4px;}
         .log-item { border-bottom: 1px solid #edf2f7; padding: 2px 0; }
         .log-item:last-child { border-bottom: none; }
-        
+
         .edit-time-box { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: bold;}
-        
+
         .received-date-lbl { font-size: 11px; font-weight: bold; color: var(--success); margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; width: 100%; }
         .print-received-date { display: none; font-size: 11px; font-weight: bold; color: #111; margin-top: 5px; text-align: center; }
 
-        /* Mobile View - Card Layout Container */
         .mobile-cards-container { display: none; flex-direction: column; gap: 15px; margin-top: 10px; }
         .mobile-card { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
         .mobile-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #edf2f7; }
@@ -170,48 +171,34 @@
         .mobile-field-label { font-size: 11px; font-weight: bold; color: #718096; margin-bottom: 4px; display: block;}
         .mobile-status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
-        /* Modal Style */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index: 9999; padding: 15px; }
         .modal-content { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); width: 100%; max-width: 340px; text-align: left; }
         .modal-content h3 { font-size: 15px; margin-bottom: 15px; color: var(--primary); text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 8px;}
         .time-picker-12h { display: flex; gap: 6px; margin-top: 5px; margin-bottom: 15px; }
         .time-picker-12h select { flex: 1; padding: 8px 4px; text-align: center; font-weight: bold;}
 
-        /* Print Elements Configuration */
         .print-status-text { display: none; font-weight: bold; font-size: 13px; text-align: center; width: 100%; }
         .print-remarks-text { display: none; font-size: 13.5px; line-height: 1.4; word-break: break-word; white-space: pre-line; }
 
-        /* Responsive Media Queries for Mobile Devices */
+        @media (max-width: 900px) {
+            .control-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 768px) {
             body { padding: 6px; }
             .container { padding: 10px; }
             h1 { font-size: 18px; }
-            
-            /* Hide Desktop Table and Show Mobile Cards */
             .table-responsive { display: none !important; }
             .mobile-cards-container { display: flex !important; }
-
-            /* KPI Grid Layout adjustment for mobile */
             .kpi-container { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .kpi-card:last-child { grid-column: span 2; }
             .kpi-num { font-size: 16px; }
-
-            /* Sticky Wrapper Adjustments */
             .sticky-wrapper { position: relative; top: 0; padding: 10px; }
             .sticky-row { flex-direction: column; align-items: stretch; gap: 10px; }
             .sticky-row .flex-group { width: 100%; justify-content: space-between; }
-            
-            /* Mobile utility adjustments for buttons placement */
             .sticky-action-buttons { width: 100%; justify-content: flex-end; margin-top: 5px; }
-
-            /* Horizontal Scrollable Filter Row for Mobile Screen */
-            .sticky-row:last-child .flex-group { 
-                overflow-x: auto; 
-                white-space: nowrap; 
-                flex-wrap: nowrap; 
-                padding-bottom: 5px;
-                width: 100%; 
-                justify-content: flex-start;
+            .sticky-row:last-child .flex-group {
+                overflow-x: auto; white-space: nowrap; flex-wrap: nowrap;
+                padding-bottom: 5px; width: 100%; justify-content: flex-start;
                 -webkit-overflow-scrolling: touch;
             }
             .sticky-row:last-child .flex-group::-webkit-scrollbar { height: 4px; }
@@ -228,16 +215,14 @@
             .sticky-row:last-child { display: none !important; }
             .table-responsive { display: block !important; }
             .mobile-cards-container { display: none !important; }
-            input, select, textarea { display: none !important; } 
-            
-            .print-status-text { display: inline-block !important; } 
-            .print-remarks-text { display: block !important; } 
-            .print-filter-info-block { display: block !important; } 
-            .print-received-date { display: block !important; } 
-            
+            input, select, textarea { display: none !important; }
+            .print-status-text { display: inline-block !important; }
+            .print-remarks-text { display: block !important; }
+            .print-filter-info-block { display: block !important; }
+            .print-received-date { display: block !important; }
             .log-container { border: none; overflow: visible; max-height: none; }
             .edit-time-box { display: none !important; }
-            .received-date-lbl { display: none !important; } 
+            .received-date-lbl { display: none !important; }
             input[type="text"] { display: inline-block !important; border: none; padding: 0; font-weight: bold;}
         }
     </style>
@@ -246,71 +231,128 @@
 
 <div class="container">
     <h1>🕌 জামাত ফোন কল ও রিপোর্ট ট্র্যাকিং সিস্টেম</h1>
-    <div class="version-tag">Version 4.2.3 (Offline PWA)</div>
+    <div class="version-tag">Version 4.3.1 (Offline PWA + Dropbox Sync)</div>
 
-    <!-- কলাপসিবল ব্যাকআপ মডিউল হেডার -->
-    <div class="accordion-header no-print" onclick="toggleAccordion()">
-        <span>⚙️ ১. সিস্টেম কন্ট্রোল ও ডাটা ব্যাকআপ / ইমপোর্ট (এখানে ক্লিক করুন)</span>
+    <!-- ============================================================
+         সেকশন ১: সিস্টেম কন্ট্রোল, ডাটা ব্যাকআপ + Dropbox সিঙ্ক
+         (একই অ্যাকর্ডিয়নের ভেতরে, ২ কলাম লেআউট)
+         ============================================================ -->
+    <div class="accordion-header no-print" onclick="toggleAccordion('accordionContent','accordionBtn')">
+        <span>⚙️ ১. সিস্টেম কন্ট্রোল, ডাটা ব্যাকআপ ও Dropbox সিঙ্ক (এখানে ক্লিক করুন)</span>
         <button class="btn btn-outline btn-sm" id="accordionBtn" style="background:white; border-color:#bdf1bd; color:#1e4620;">দেখুন 🔽</button>
     </div>
 
-    <!-- কলাপসিবল ব্যাকআপ মডিউল বডি -->
     <div class="accordion-content no-print" id="accordionContent">
-        <div class="section-title" style="margin-bottom:15px;">
-            <span>ডাটা ব্যাকআপ / ইমপোর্ট কন্ট্রোল প্যানেল</span>
-            <div class="flex-group">
-                <button class="btn btn-info" onclick="exportBackup()">Export Backup 📥</button>
-                <button class="btn btn-outline" onclick="document.getElementById('backupFile').click()">Import Backup 📤</button>
-                <input type="file" id="backupFile" accept=".json" style="display:none;" onchange="importBackup(this)">
-            </div>
-        </div>
-        <div class="flex-group" style="margin-bottom: 15px;">
-            <div class="form-control" style="width: 100%; max-width: 300px;">
-                <label>মাস্টার CSV ফাইল আপলোড করুন:</label>
-                <input type="file" id="csvFile" accept=".csv">
-            </div>
-            <div class="form-control" style="align-self: flex-end;">
-                <button class="btn btn-primary" onclick="processCSV()">ফাইল লোড করুন</button>
-            </div>
-        </div>
+        <div class="control-grid">
 
-        <div id="mappingSection" style="display:none; border-top: 1px solid var(--border); padding-top: 15px;">
-            <p style="font-size: 13px; font-weight: bold; margin-bottom: 10px; color: var(--secondary);">আপনার ফাইলের কলামের সাথে সফটওয়্যারের পদবী মিলান (Map Columns):</p>
-            <div class="mapping-grid">
-                <div class="form-control">
-                    <label>জামাত/ব্রাঞ্চ আইডি কলাম:</label>
-                    <select id="mapId" class="map-dropdown"></select>
+            <!-- ========== বাম কলাম: লোকাল ব্যাকআপ + CSV ========== -->
+            <div class="control-card">
+                <div class="card-title">💾 লোকাল ডাটা ব্যাকআপ / ইমপোর্ট</div>
+
+                <div class="flex-group">
+                    <button class="btn btn-info" onclick="exportBackup()">Export Backup 📥</button>
+                    <button class="btn btn-outline" onclick="document.getElementById('backupFile').click()">Import Backup 📤</button>
+                    <input type="file" id="backupFile" accept=".json" style="display:none;" onchange="importBackup(this)">
                 </div>
-                <div class="form-control">
-                    <label>জামাত/ব্রাঞ্চ নাম কলাম:</label>
-                    <select id="mapJamat" class="map-dropdown"></select>
+
+                <div style="border-top: 1px dashed var(--border); margin: 6px 0;"></div>
+
+                <div class="flex-group" style="align-items: flex-end;">
+                    <div class="form-control" style="flex:1; min-width:180px;">
+                        <label>মাস্টার CSV ফাইল আপলোড করুন:</label>
+                        <input type="file" id="csvFile" accept=".csv">
+                    </div>
+                    <button class="btn btn-primary" onclick="processCSV()">ফাইল লোড করুন</button>
                 </div>
-                <div class="form-control">
-                    <label>১ম পদ (নাম ও ফোন কলাম):</label>
-                    <select id="mapP1Name" class="map-dropdown" style="margin-bottom:3px;"></select>
-                    <select id="mapP1Phone" class="map-dropdown"></select>
-                </div>
-                <div class="form-control">
-                    <label>২য় পদ (নাম ও ফোন কলাম):</label>
-                    <select id="mapP2Name" class="map-dropdown" style="margin-bottom:3px;"></select>
-                    <select id="mapP2Phone" class="map-dropdown"></select>
-                </div>
-                <div class="form-control">
-                    <label>৩য় পদ (নাম ও ফোন কলাম):</label>
-                    <select id="mapP3Name" class="map-dropdown" style="margin-bottom:3px;"></select>
-                    <select id="mapP3Phone" class="map-dropdown"></select>
+
+                <div id="mappingSection" style="display:none; border-top: 1px dashed var(--border); padding-top: 10px;">
+                    <p style="font-size: 12px; font-weight: bold; margin-bottom: 8px; color: var(--secondary);">কলামের সাথে পদবী মিলান:</p>
+                    <div class="mapping-grid">
+                        <div class="form-control">
+                            <label>জামাত/ব্রাঞ্চ আইডি কলাম:</label>
+                            <select id="mapId" class="map-dropdown"></select>
+                        </div>
+                        <div class="form-control">
+                            <label>জামাত/ব্রাঞ্চ নাম কলাম:</label>
+                            <select id="mapJamat" class="map-dropdown"></select>
+                        </div>
+                        <div class="form-control">
+                            <label>১ম পদ (নাম ও ফোন কলাম):</label>
+                            <select id="mapP1Name" class="map-dropdown" style="margin-bottom:3px;"></select>
+                            <select id="mapP1Phone" class="map-dropdown"></select>
+                        </div>
+                        <div class="form-control">
+                            <label>২য় পদ (নাম ও ফোন কলাম):</label>
+                            <select id="mapP2Name" class="map-dropdown" style="margin-bottom:3px;"></select>
+                            <select id="mapP2Phone" class="map-dropdown"></select>
+                        </div>
+                        <div class="form-control">
+                            <label>৩য় পদ (নাম ও ফোন কলাম):</label>
+                            <select id="mapP3Name" class="map-dropdown" style="margin-bottom:3px;"></select>
+                            <select id="mapP3Phone" class="map-dropdown"></select>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="isRecurringCheck" checked>
+                        এটি আমার স্থায়ী/রিকারিং (Recurring) জামাত লিস্ট
+                    </label>
+
+                    <button class="btn btn-success" style="margin-top:12px; width: 100%;" onclick="generateMyList()">আমার নিগরানাধীন তালিকা ইনজেক্ট করুন</button>
                 </div>
             </div>
-            
-            <label class="checkbox-container">
-                <input type="checkbox" id="isRecurringCheck" checked>
-                এটি আমার স্থায়ী/রিকারিং (Recurring) জামাত লিস্ট
-            </label>
-            
-            <button class="btn btn-success" style="margin-top:15px; width: 100%;" onclick="generateMyList()">আমার নিগরানাধীন তালিকা ইনজেক্ট করুন</button>
+
+            <!-- ========== ডান কলাম: Dropbox সিঙ্ক ========== -->
+            <div class="control-card dbx-card">
+                <div class="card-title">☁️ Dropbox সিঙ্ক (Push / Pull)</div>
+
+                <div id="dbxNotConfigured" style="display:none;">
+                    <div class="dbx-warn-box">
+                        <strong>⚠️ Dropbox সেটআপ প্রয়োজন</strong><br>
+                        কোডে <code style="background:#fff; padding:1px 4px; border-radius:3px;">DROPBOX_APP_KEY</code> সেট করুন।
+                        <br><br>
+                        <a href="https://www.dropbox.com/developers/apps" target="_blank">→ Dropbox App তৈরি করুন</a>
+                    </div>
+                </div>
+
+                <div id="dbxConfigured">
+                    <!-- Status -->
+                    <div class="flex-group" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                        <div class="sync-status">
+                            <span class="dot" id="dbxStatusDot"></span>
+                            <span id="dbxStatusText">লগইন করা হয়নি</span>
+                        </div>
+                        <div class="flex-group">
+                            <button class="btn btn-info btn-sm" id="dbxLoginBtn" onclick="dbxLogin()">🔐 লগইন</button>
+                            <button class="btn btn-outline btn-sm" id="dbxLogoutBtn" onclick="dbxLogout()" style="display:none;">লগআউট</button>
+                        </div>
+                    </div>
+
+                    <!-- Sync Controls -->
+                    <div id="dbxSyncControls" style="display:none;">
+                        <div class="flex-group" style="margin-top:10px;">
+                            <button class="btn btn-success btn-sm" onclick="dbxPush()">⬆️ Push</button>
+                            <button class="btn btn-primary btn-sm" onclick="dbxPull()">⬇️ Pull</button>
+                            <button class="btn btn-warning btn-sm" onclick="dbxPushPull()">🔄 Push+Pull</button>
+                            <button class="btn btn-outline btn-sm" onclick="dbxCheckRemoteInfo()">ℹ️ তথ্য</button>
+                        </div>
+
+                        <label class="checkbox-container" style="margin-top:10px;">
+                            <input type="checkbox" id="dbxAutoSync" onchange="toggleAutoSync(this.checked)">
+                            অটো-সিঙ্ক (প্রতি ৫ মিনিটে Push)
+                        </label>
+
+                        <div id="dbxRemoteInfo" style="background:#f1f5f9; padding:8px; border-radius:6px; font-size:11.5px; color:#475569; display:none; margin-top:8px; line-height:1.6;"></div>
+                        <div id="dbxProgress" style="display:none; background:#e0f2fe; padding:8px; border-radius:6px; font-size:12px; color:#0050a0; font-weight:bold; margin-top:8px;"></div>
+                        <div id="dbxLastSync" style="font-size:11px; color:#718096; text-align:right; margin-top:8px;"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
+    <!-- ========== STICKY CONTROLLER ========== -->
     <div class="sticky-wrapper">
         <div class="sticky-row">
             <div class="form-control" style="flex: 1; min-width: 140px;">
@@ -356,7 +398,6 @@
         </div>
     </div>
 
-    <!-- ৫টি কেপিআই ড্যাশবোর্ড -->
     <div class="kpi-container">
         <div class="kpi-card">
             <div class="kpi-title" id="kpiTotalTitle">মোট / প্রযোজ্য জামাত</div>
@@ -384,7 +425,6 @@
         🖨️ প্রিন্ট ফিল্টার স্ট্যাটাস: <span id="pdfFilterName" style="color:#000;">সব জামাত</span> (<span id="pdfFilterCount" style="color:var(--success);">0</span> টি জামাত)
     </div>
 
-    <!-- ডেক্সটপ ভিউ টেবিল লেআউট -->
     <div class="section table-responsive" style="background: white; padding-top: 5px;">
         <table id="trackingTable">
             <thead>
@@ -406,10 +446,7 @@
         </table>
     </div>
 
-    <!-- মোবাইল ভিউ রেসপনসিভ কার্ড লেআউট -->
-    <div class="mobile-cards-container" id="mobileCardsContent">
-        <!-- জাভাস্ক্রিপ্ট ডাইনামিকালি কার্ড ইনজেক্ট করবে -->
-    </div>
+    <div class="mobile-cards-container" id="mobileCardsContent"></div>
 
     <div class="section no-print" style="background: #fff5f5; border-color: #feb2b2; margin-top: 25px;">
         <div class="section-title" style="color: var(--danger); font-size:13px;">⚠️ ডেঞ্জার ও রিসেট জোন</div>
@@ -434,7 +471,6 @@
         <h3>📅 কল করার কাস্টম সময় (১২ ঘণ্টা)</h3>
         <label>তারিখ নির্বাচন করুন:</label>
         <input type="date" id="modalDateInput" style="margin-bottom:10px;">
-        
         <label>সময় নির্বাচন করুন (AM/PM):</label>
         <div class="time-picker-12h">
             <select id="modalHourSelect">
@@ -470,16 +506,25 @@
 </div>
 
 <script>
-    let myAssignedBranches = []; 
-    let eventsData = {}; 
+    // ============================================================
+    // 🟢 DROPBOX SYNC CONFIG (v4.3.1 — আপনার তথ্য বসানো)
+    // ============================================================
+    const DROPBOX_APP_KEY = "41e79u0653gfksw";
+    const DROPBOX_REDIRECT_URI = "https://jpcrt.netlify.app/";
+    const DROPBOX_SCOPES = "files.content.write files.content.read";
+    const DROPBOX_REMOTE_PATH = "/tracking_system_backup.json";
+
+    let myAssignedBranches = [];
+    let eventsData = {};
     let activeEventId = "";
     let archives = [];
     let currentFilter = 'all';
-    let currentEditingRowIndex = null; 
+    let currentEditingRowIndex = null;
     let parsedHeaders = [];
     let parsedRows = [];
+    let dbxAutoSyncInterval = null;
+    let dbxToken = null;
 
-    // স্বয়ংক্রিয়ভাবে জামাতের নাম A-Z অনুযায়ী সাজানোর হেলপার ফাংশন
     function sortAlphabetically(arr) {
         if(!arr || !Array.isArray(arr)) return [];
         return arr.sort((a, b) => {
@@ -489,9 +534,9 @@
         });
     }
 
-    function toggleAccordion() {
-        let content = document.getElementById('accordionContent');
-        let btn = document.getElementById('accordionBtn');
+    function toggleAccordion(contentId, btnId) {
+        let content = document.getElementById(contentId);
+        let btn = document.getElementById(btnId);
         if (content.style.display === "block") {
             content.style.display = "none";
             btn.innerText = "দেখুন 🔽";
@@ -506,9 +551,7 @@
         const eng = ['0','1','2','3','4','5','6','7','8','9'];
         const ben = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         let str = num.toString();
-        for(let i=0; i<10; i++) {
-            str = str.replaceAll(eng[i], ben[i]);
-        }
+        for(let i=0; i<10; i++) str = str.replaceAll(eng[i], ben[i]);
         return str;
     }
 
@@ -528,12 +571,10 @@
             sortAlphabetically(myAssignedBranches);
         }
         if(localStorage.getItem('trackingArchives')) archives = JSON.parse(localStorage.getItem('trackingArchives'));
-        
+
         if(localStorage.getItem('simultaneousEvents')) {
             eventsData = JSON.parse(localStorage.getItem('simultaneousEvents'));
             activeEventId = localStorage.getItem('activeEventId') || Object.keys(eventsData)[0];
-            
-            // সকল ইভেন্টের ডাটা A-Z হিসেবে সাজানো নিশ্চিতকরণ
             Object.keys(eventsData).forEach(id => {
                 if(eventsData[id].tracking) sortAlphabetically(eventsData[id].tracking);
             });
@@ -553,6 +594,7 @@
         syncActiveEventFields();
         renderTable();
         renderArchives();
+        dbxInit();
     }
 
     function createBlankTrackingRow(id, jamat, contacts) {
@@ -607,13 +649,11 @@
 
     function navigateEvent(direction) {
         let keys = Object.keys(eventsData);
-        if(keys.length <= 1) return; 
+        if(keys.length <= 1) return;
         let currentIndex = keys.indexOf(activeEventId);
         let nextIndex = currentIndex;
-        
         if(direction === 'next') nextIndex = (currentIndex + 1) % keys.length;
         else if(direction === 'prev') nextIndex = (currentIndex - 1 + keys.length) % keys.length;
-        
         let targetEventId = keys[nextIndex];
         document.getElementById('activeEventSelect').value = targetEventId;
         switchEvent(targetEventId);
@@ -649,7 +689,6 @@
             const text = e.target.result;
             const lines = text.split('\n');
             if(lines.length === 0) return;
-
             parsedHeaders = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
             parsedRows = [];
             for(let i=1; i<lines.length; i++) {
@@ -657,7 +696,6 @@
                 let cols = lines[i].split(',').map(c => c.trim().replace(/"/g, ''));
                 parsedRows.push(cols);
             }
-
             const dropdowns = document.querySelectorAll('.map-dropdown');
             dropdowns.forEach(dropdown => {
                 dropdown.innerHTML = '<option value="">--কলাম সিলেক্ট করুন--</option>';
@@ -685,18 +723,17 @@
             let contactsArr = [];
             if(p1P && row[p1P]) contactsArr.push(`• ${row[p1N] || 'সভাপতি'}: ${row[p1P]}`);
             if(p2P && row[p2P]) contactsArr.push(`• ${row[p2N] || 'অর্থ সম্পাদক'}: ${row[p2P]}`);
-            if(p3P && row[p3P]) contactsArr.push(`• ${row[p3N] || 'مুরব্বী'}: ${row[p3P]}`);
+            if(p3P && row[p3P]) contactsArr.push(`• ${row[p3N] || 'মুরব্বী'}: ${row[p3P]}`);
             return { id: row[idIdx] || '', jamat: row[jamatIdx] || '', contacts: contactsArr.join('\n') };
         });
 
-        // A-Z সর্ট করা
         sortAlphabetically(temporaryList);
 
         if (isRecurring) {
             myAssignedBranches = temporaryList;
             localStorage.setItem('myAssignedBranches', JSON.stringify(myAssignedBranches));
         }
-        
+
         if(eventsData[activeEventId]) {
             eventsData[activeEventId].tracking = temporaryList.map(b => createBlankTrackingRow(b.id, b.jamat, b.contacts));
             saveEventsToStorage();
@@ -710,21 +747,20 @@
     function setFilter(filterType) {
         currentFilter = filterType;
         document.querySelectorAll('.no-print .btn-outline').forEach(btn => btn.classList.remove('active'));
-        
         if(filterType === 'all') document.getElementById('btnFilterAll').classList.add('active');
         if(filterType === 'applicable_only') document.getElementById('btnFilterApplicable').classList.add('active');
         if(filterType === 'today_call') document.getElementById('btnFilterTodayCall').classList.add('active');
         if(filterType === 'call_pending') document.getElementById('btnFilterCall').classList.add('active');
         if(filterType === 'report_pending') document.getElementById('btnFilterReport').classList.add('active');
         if(filterType === 'report_received') document.getElementById('btnFilterReceived').classList.add('active');
-        
+
         let filterTitleText = "সব জামাত";
         if(filterType === 'applicable_only') filterTitleText = "প্রযোজ্য জামাত";
         if(filterType === 'today_call') filterTitleText = "আজকের সফল যোগাযোগ 📞";
         if(filterType === 'call_pending') filterTitleText = "যোগাযোগ বাকি";
         if(filterType === 'report_pending') filterTitleText = "রিপোর্ট বাকি";
         if(filterType === 'report_received') filterTitleText = "রিপোর্ট প্রাপ্ত";
-        
+
         document.getElementById('kpiFilterTitle').innerText = filterTitleText;
         document.getElementById('pdfFilterName').innerText = filterTitleText;
         renderTable();
@@ -735,23 +771,14 @@
         el.style.height = el.scrollHeight + 'px';
     }
 
-    // নির্দিষ্ট ইনডেক্স ধরে রিমার্কস আপডেট (বাগ ফিক্স নিশ্চিত করা হয়েছে)
     function syncRemarksOnInput(index, value) {
         if (!eventsData[activeEventId] || !eventsData[activeEventId].tracking[index]) return;
-        
         eventsData[activeEventId].tracking[index].remarks = value;
         saveEventsToStorage();
-        
-        // ডেক্সটপ ও মোবাইলের সংশ্লিষ্ট রিমার্কস প্রিন্ট ডিভ আপডেট
         let printDivs = document.querySelectorAll(`.print-remarks-[data-idx="${index}"]`);
-        printDivs.forEach(div => {
-            div.innerText = value || '-';
-        });
-
-        // সিঙ্ক করার সময় টেক্সট-এরিয়ার ক্রস-বাইন্ডিং রিমুভ
+        printDivs.forEach(div => { div.innerText = value || '-'; });
         let desktopTextarea = document.querySelector(`textarea.desktop-remarks[data-idx="${index}"]`);
         let mobileTextarea = document.querySelector(`textarea.mobile-remarks[data-idx="${index}"]`);
-
         if (desktopTextarea && desktopTextarea.value !== value) desktopTextarea.value = value;
         if (mobileTextarea && mobileTextarea.value !== value) mobileTextarea.value = value;
     }
@@ -768,11 +795,9 @@
         let now = new Date();
         let dateKey = now.toLocaleDateString('bn-BD');
         let timeStr = dateKey + ' ' + now.toLocaleTimeString('bn-BD', {hour: '2-digit', minute:'2-digit'});
-        
-        let statusBangla = { 'Reached': 'সফল', 'ReachedAgain': 'সফল (পুনরায়)', 'Unreachable': 'অপ্রাপ্য', 'Busy': 'ব্যস্ত' }[status];
+        let statusBangla = { 'Reached': 'সফল', 'ReachedAgain': 'সফল (পুনরায়)', 'Unreachable': 'অপ্রাপ্য', 'Busy': 'ব্যস্ত' }[status];
         row.logs.unshift(`${timeStr} -> ${statusBangla}`);
         if(row.logs.length > 3) row.logs.pop();
-        
         saveEventsToStorage();
         renderTable();
     }
@@ -806,15 +831,12 @@
         let hr = document.getElementById('modalHourSelect').value;
         let min = document.getElementById('modalMinuteSelect').value;
         let ampm = document.getElementById('modalAmPmSelect').value;
-        
         if(!dateVal) { alert('তারিখ সিলেক্ট করুন'); return; }
         let ampmBangla = (ampm === 'AM') ? 'এএম' : 'পিএম';
         let customTimeStr = getFormatedBengaliDate(dateVal) + ` ${convertToBengaliDigits(hr)}:${convertToBengaliDigits(min)} ${ampmBangla}`;
         let row = eventsData[activeEventId].tracking[currentEditingRowIndex];
-        
         row.logs.unshift(`${customTimeStr} -> কাস্টম`);
         if(row.logs.length > 3) row.logs.pop();
-        
         saveEventsToStorage();
         closeTimeModal();
         renderTable();
@@ -824,9 +846,7 @@
         currentEditingRowIndex = index;
         let row = eventsData[activeEventId].tracking[index];
         let dVal = row.receivedDate;
-        if (!dVal || isNaN(new Date(dVal).getTime())) {
-            dVal = new Date().toISOString().split('T')[0];
-        }
+        if (!dVal || isNaN(new Date(dVal).getTime())) dVal = new Date().toISOString().split('T')[0];
         document.getElementById('modalReportDateInput').value = dVal;
         document.getElementById('reportDatePickerModal').style.display = 'flex';
     }
@@ -838,10 +858,8 @@
     function saveManualReportDate() {
         let dateVal = document.getElementById('modalReportDateInput').value;
         if(!dateVal) { alert('তারিখ নির্বাচন করুন'); return; }
-        
         let row = eventsData[activeEventId].tracking[currentEditingRowIndex];
         row.receivedDate = dateVal;
-        
         saveEventsToStorage();
         closeReportDateModal();
         renderTable();
@@ -850,10 +868,8 @@
     function updateKPIs(filteredCount) {
         if(!eventsData[activeEventId] || !eventsData[activeEventId].tracking) return;
         let list = eventsData[activeEventId].tracking;
-        
         let total = list.length;
         let applicable = list.filter(b => b.reportStatus !== 'NotApplicable').length;
-        
         let reached = list.filter(b => (b.callStatus === 'Reached' || b.callStatus === 'ReachedAgain') && b.reportStatus !== 'NotApplicable').length;
         let callPending = list.filter(b => b.callStatus !== 'Reached' && b.callStatus !== 'ReachedAgain' && b.reportStatus !== 'Received' && b.reportStatus !== 'NotApplicable').length;
         let repReceived = list.filter(b => b.reportStatus === 'Received').length;
@@ -864,7 +880,6 @@
         document.getElementById('kpiCallPending').innerText = callPending;
         document.getElementById('kpiReportReceived').innerText = repReceived;
         document.getElementById('kpiReportPending').innerText = repPending;
-        
         document.getElementById('kpiFilterCount').innerText = filteredCount;
         document.getElementById('pdfFilterCount').innerText = filteredCount;
 
@@ -880,7 +895,6 @@
 
         let btnCall = document.getElementById('btnFilterCall');
         let btnReport = document.getElementById('btnFilterReport');
-        
         if (btnCall) {
             btnCall.innerText = `যোগাযোগ বাকি 📞 (${callPending})`;
             btnCall.disabled = (callPending === 0);
@@ -902,12 +916,11 @@
         if(!eventsData[activeEventId] || !eventsData[activeEventId].tracking || eventsData[activeEventId].tracking.length === 0) {
             let emptyMsg = `<tr><td colspan="7" style="text-align:center; color:#888; padding:20px;">এই ইভেন্টে কোনো ডাটা লোড করা নেই। উপর থেকে এক্সেল ফাইল আপলোড করে তালিকা ইনজেক্ট করুন।</td></tr>`;
             tbody.innerHTML = emptyMsg;
-            mCardsContainer.innerHTML = `<div style="text-align:center; color:#888; padding:20px; font-size:13px;">কোনো ডাটা পাওয়া যায়নি।</div>`;
+            mCardsContainer.innerHTML = `<div style="text-align:center; color:#888; padding:20px; font-size:13px;">কোনো ডাটা পাওয়া যায়নি।</div>`;
             updateKPIs(0);
             return;
         }
 
-        // নিশ্চিত করা হলো ডাটাসকল রেন্ডার হওয়ার পূর্বে A-Z সাজানো আছে
         sortAlphabetically(eventsData[activeEventId].tracking);
         let activeTrackingList = eventsData[activeEventId].tracking;
         let todayStringBengali = new Date().toLocaleDateString('bn-BD');
@@ -930,11 +943,9 @@
             let actualIndex = activeTrackingList.findIndex(b => b.id === row.id && b.jamat === row.jamat);
             let logsHtml = row.logs.map(l => `<div class="log-item">${l}</div>`).join('');
             let displayDate = row.receivedDate ? getFormatedBengaliDate(row.receivedDate) : '';
-            
             let callBg = { 'Pending': '#fff3cd', 'Reached': '#d4edda', 'ReachedAgain': '#c3e6cb', 'Unreachable': '#f8d7da', 'Busy': '#e2e3e5' }[row.callStatus];
             let reportBg = { 'Pending': '#fff3cd', 'Received': '#d4edda', 'NotApplicable': '#e2e3e5' }[row.reportStatus];
 
-            // 1. Build Desktop Table Row
             let tr = document.createElement('tr');
             tr.innerHTML = `
                 <td style="text-align:center; font-weight:bold;">${row.id}</td>
@@ -948,19 +959,19 @@
                     <select class="status-select" onchange="updateCallStatus(${actualIndex}, this.value)" ${row.reportStatus === 'NotApplicable' ? 'disabled' : ''}>
                         <option value="Pending" ${row.callStatus === 'Pending' ? 'selected' : ''}>⏳ বাকি</option>
                         <option value="Reached" ${row.callStatus === 'Reached' ? 'selected' : ''}>✅ সফল</option>
-                        <option value="ReachedAgain" ${row.callStatus === 'ReachedAgain' ? 'selected' : ''}>🔄 সফল (পুনরায়)</option>
+                        <option value="ReachedAgain" ${row.callStatus === 'ReachedAgain' ? 'selected' : ''}>🔄 সফল (পুনরায়)</option>
                         <option value="Unreachable" ${row.callStatus === 'Unreachable' ? 'selected' : ''}>❌ অপ্রাপ্য</option>
                         <option value="Busy" ${row.callStatus === 'Busy' ? 'selected' : ''}>🔇 ব্যস্ত</option>
                     </select>
-                    <span class="print-status-text">${{ 'Pending': 'বাকি', 'Reached': 'সচল/সফল', 'ReachedAgain': 'সফল (পুনরায়)', 'Unreachable': 'অপ্রাপ্য', 'Busy': 'ব্যস্ত' }[row.callStatus]}</span>
+                    <span class="print-status-text">${{ 'Pending': 'বাকি', 'Reached': 'সচল/সফল', 'ReachedAgain': 'সফল (পুনরায়)', 'Unreachable': 'অপ্রাপ্য', 'Busy': 'ব্যস্ত' }[row.callStatus]}</span>
                 </td>
                 <td style="background:${reportBg};">
                     <select class="status-select" onchange="updateReportStatus(${actualIndex}, this.value)">
                         <option value="Pending" ${row.reportStatus === 'Pending' ? 'selected' : ''}>⏳ বাকি</option>
                         <option value="Received" ${row.reportStatus === 'Received' ? 'selected' : ''}>✅ প্রাপ্ত</option>
-                        <option value="NotApplicable" ${row.reportStatus === 'NotApplicable' ? 'selected' : ''}>🚫 প্রযোজ্য নয়</option>
+                        <option value="NotApplicable" ${row.reportStatus === 'NotApplicable' ? 'selected' : ''}>🚫 প্রযোজ্য নয়</option>
                     </select>
-                    <span class="print-status-text">${{ 'Pending': 'বাকি', 'Received': 'প্রাপ্ত', 'NotApplicable': 'প্রযোজ্য নয়' }[row.reportStatus]}</span>
+                    <span class="print-status-text">${{ 'Pending': 'বাকি', 'Received': 'প্রাপ্ত', 'NotApplicable': 'প্রযোজ্য নয়' }[row.reportStatus]}</span>
                     ${row.reportStatus === 'Received' ? `
                         <div class="received-date-lbl">
                             <span>📅 ${displayDate === 'নির্দিষ্ট নয়' ? 'আজ' : displayDate}</span>
@@ -976,7 +987,6 @@
             `;
             tbody.appendChild(tr);
 
-            // 2. Build Mobile Responsive Card
             let card = document.createElement('div');
             card.className = "mobile-card";
             card.innerHTML = `
@@ -994,7 +1004,7 @@
                         <select class="status-select" onchange="updateCallStatus(${actualIndex}, this.value)" ${row.reportStatus === 'NotApplicable' ? 'disabled' : ''}>
                             <option value="Pending" ${row.callStatus === 'Pending' ? 'selected' : ''}>⏳ বাকি</option>
                             <option value="Reached" ${row.callStatus === 'Reached' ? 'selected' : ''}>✅ সফল</option>
-                            <option value="ReachedAgain" ${row.callStatus === 'ReachedAgain' ? 'selected' : ''}>🔄 সফল (পুনরায়)</option>
+                            <option value="ReachedAgain" ${row.callStatus === 'ReachedAgain' ? 'selected' : ''}>🔄 সফল (পুনরায়)</option>
                             <option value="Unreachable" ${row.callStatus === 'Unreachable' ? 'selected' : ''}>❌ অপ্রাপ্য</option>
                             <option value="Busy" ${row.callStatus === 'Busy' ? 'selected' : ''}>🔇 ব্যস্ত</option>
                         </select>
@@ -1004,7 +1014,7 @@
                         <select class="status-select" onchange="updateReportStatus(${actualIndex}, this.value)">
                             <option value="Pending" ${row.reportStatus === 'Pending' ? 'selected' : ''}>⏳ বাকি</option>
                             <option value="Received" ${row.reportStatus === 'Received' ? 'selected' : ''}>✅ প্রাপ্ত</option>
-                            <option value="NotApplicable" ${row.reportStatus === 'NotApplicable' ? 'selected' : ''}>🚫 প্রযোজ্য নয়</option>
+                            <option value="NotApplicable" ${row.reportStatus === 'NotApplicable' ? 'selected' : ''}>🚫 প্রযোজ্য নয়</option>
                         </select>
                         ${row.reportStatus === 'Received' ? `
                             <div style="font-size:10px; font-weight:bold; margin-top:4px; text-align:center; color:var(--success);">
@@ -1068,7 +1078,7 @@
 
     function restoreArchive(index) {
         let target = archives[index];
-        if(!confirm(`"${target.name}" ইভেন্টটি পুনরায় লাইভ সিস্টেমে রিস্টোর করতে চান?`)) return;
+        if(!confirm(`"${target.name}" ইভেন্টটি পুনরায় লাইভ সিস্টেমে রিস্টোর করতে চান?`)) return;
         eventsData[target.id] = { name: target.name, deadline: target.deadline, tracking: sortAlphabetically(target.tracking) };
         archives.splice(index, 1);
         localStorage.setItem('trackingArchives', JSON.stringify(archives));
@@ -1099,7 +1109,7 @@
 
     function deleteCurrentEventEntirely(silent = false) {
         if(!eventsData[activeEventId]) return;
-        if(!silent && !confirm("এই ইভেন্টটি ডাটাবেজ থেকে চিরতরে ডিলিট হয়ে যাবে। নিশ্চিত?")) return;
+        if(!silent && !confirm("এই ইভেন্টটি ডাটাবেজ থেকে চিরতরে ডিলিট হয়ে যাবে। নিশ্চিত?")) return;
         delete eventsData[activeEventId];
         let keys = Object.keys(eventsData);
         if(keys.length === 0) {
@@ -1120,13 +1130,14 @@
     function exportBackup() {
         let backupData = {
             myAssignedBranches: myAssignedBranches, eventsData: eventsData,
-            archives: archives, nigranName: document.getElementById('nigranName').value
+            archives: archives, nigranName: document.getElementById('nigranName').value,
+            exportedAt: new Date().toISOString()
         };
         let blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
         let url = URL.createObjectURL(blob);
         let a = document.createElement('a');
         a.href = url;
-        a.download = `Tracking_System_v4_2_3_Backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `Tracking_System_v4_3_1_Backup_${new Date().toISOString().split('T')[0]}.json`;
         a.click();
     }
 
@@ -1160,7 +1171,7 @@
                 syncActiveEventFields();
                 renderTable();
                 renderArchives();
-                alert("ব্যাকআপ ফাইল সফলভাবে রিস্টোর হয়েছে!");
+                alert("ব্যাকআপ ফাইল সফলভাবে রিস্টোর হয়েছে!");
             } catch(err) {
                 alert("ভুল ফাইল ফরম্যাট!");
             }
@@ -1187,9 +1198,342 @@
         link.click();
         document.body.removeChild(link);
     }
+
+    // ============================================================
+    // ☁️ DROPBOX SYNC IMPLEMENTATION (v4.3.1)
+    // ============================================================
+
+    function dbxInit() {
+        if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY === "YOUR_DROPBOX_APP_KEY_HERE") {
+            document.getElementById('dbxNotConfigured').style.display = 'block';
+            document.getElementById('dbxConfigured').style.display = 'none';
+            return;
+        }
+        document.getElementById('dbxNotConfigured').style.display = 'none';
+        document.getElementById('dbxConfigured').style.display = 'block';
+
+        let saved = localStorage.getItem('dbxToken');
+        if (saved) {
+            try {
+                let t = JSON.parse(saved);
+                if (t.expiresAt && Date.now() < t.expiresAt) {
+                    dbxToken = t;
+                    dbxUpdateStatus('online', 'Dropbox-এ সংযুক্ত');
+                    document.getElementById('dbxSyncControls').style.display = 'block';
+                    document.getElementById('dbxLoginBtn').style.display = 'none';
+                    document.getElementById('dbxLogoutBtn').style.display = 'inline-flex';
+                    dbxStartAutoSyncIfEnabled();
+                    dbxShowLastSync();
+                } else {
+                    dbxLogout(true);
+                }
+            } catch(e) { dbxLogout(true); }
+        }
+
+        // OAuth callback handling
+        let hash = window.location.hash;
+        if (hash && hash.includes('access_token')) {
+            let params = new URLSearchParams(hash.substring(1));
+            let token = params.get('access_token');
+            let expiresIn = parseInt(params.get('expires_in') || '14400');
+            if (token) {
+                dbxToken = { access_token: token, expiresAt: Date.now() + (expiresIn * 1000) };
+                localStorage.setItem('dbxToken', JSON.stringify(dbxToken));
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+                dbxUpdateStatus('online', 'Dropbox-এ সংযুক্ত');
+                document.getElementById('dbxSyncControls').style.display = 'block';
+                document.getElementById('dbxLoginBtn').style.display = 'none';
+                document.getElementById('dbxLogoutBtn').style.display = 'inline-flex';
+                dbxShowLastSync();
+                alert('Dropbox লগইন সফল হয়েছে! ✅');
+            }
+        }
+
+        if (hash && hash.includes('error')) {
+            let params = new URLSearchParams(hash.substring(1));
+            let err = params.get('error_description') || params.get('error');
+            dbxUpdateStatus('error', 'লগইন ব্যর্থ: ' + err);
+        }
+    }
+
+    function dbxUpdateStatus(state, text) {
+        let dot = document.getElementById('dbxStatusDot');
+        let lbl = document.getElementById('dbxStatusText');
+        if (!dot || !lbl) return;
+        dot.className = 'dot ' + state;
+        lbl.innerText = text;
+    }
+
+    function dbxLogin() {
+        if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY === "YOUR_DROPBOX_APP_KEY_HERE") {
+            alert('আগে কোডে DROPBOX_APP_KEY সেট করুন।');
+            return;
+        }
+        let verifier = dbxRandomString(64);
+        dbxSha256(verifier).then(challenge => {
+            localStorage.setItem('dbxCodeVerifier', verifier);
+            let url = 'https://www.dropbox.com/oauth2/authorize'
+                + '?client_id=' + encodeURIComponent(DROPBOX_APP_KEY)
+                + '&response_type=token'
+                + '&redirect_uri=' + encodeURIComponent(DROPBOX_REDIRECT_URI)
+                + '&scope=' + encodeURIComponent(DROPBOX_SCOPES)
+                + '&code_challenge=' + challenge
+                + '&code_challenge_method=S256';
+            window.location.href = url;
+        });
+    }
+
+    function dbxRandomString(len) {
+        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+        let out = '';
+        let arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+        return out;
+    }
+
+    function dbxSha256(str) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(buf => {
+            let arr = Array.from(new Uint8Array(buf));
+            return btoa(String.fromCharCode.apply(null, arr))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        });
+    }
+
+    function dbxLogout(silent) {
+        dbxToken = null;
+        localStorage.removeItem('dbxToken');
+        if (!silent) {
+            if (dbxAutoSyncInterval) { clearInterval(dbxAutoSyncInterval); dbxAutoSyncInterval = null; }
+            document.getElementById('dbxSyncControls').style.display = 'none';
+            document.getElementById('dbxLoginBtn').style.display = 'inline-flex';
+            document.getElementById('dbxLogoutBtn').style.display = 'none';
+            document.getElementById('dbxAutoSync').checked = false;
+            dbxUpdateStatus('', 'লগইন করা হয়নি');
+        }
+    }
+
+    async function dbxApi(endpoint, options = {}) {
+        if (!dbxToken || Date.now() >= (dbxToken.expiresAt || 0)) {
+            dbxLogout();
+            throw new Error('টোকেন এক্সপায়ার হয়েছে। আবার লগইন করুন।');
+        }
+        let headers = options.headers || {};
+        headers['Authorization'] = 'Bearer ' + dbxToken.access_token;
+        let res = await fetch(endpoint, { ...options, headers });
+        if (res.status === 401) {
+            dbxLogout();
+            throw new Error('Unauthorized - আবার লগইন করুন');
+        }
+        return res;
+    }
+
+    async function dbxPush(silent = false) {
+        if (!dbxToken) { if(!silent) alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        dbxUpdateStatus('syncing', 'আপলোড হচ্ছে...');
+        dbxShowProgress('⬆️ Dropbox-এ আপলোড হচ্ছে...');
+        try {
+            let backupData = {
+                schemaVersion: '4.3.1',
+                pushedAt: new Date().toISOString(),
+                nigranName: document.getElementById('nigranName').value,
+                myAssignedBranches: myAssignedBranches,
+                eventsData: eventsData,
+                archives: archives,
+                activeEventId: activeEventId
+            };
+            let content = JSON.stringify(backupData, null, 2);
+            let res = await dbxApi('https://content.dropboxapi.com/2/files/upload', {
+                method: 'POST',
+                headers: {
+                    'Dropbox-API-Arg': JSON.stringify({
+                        path: DROPBOX_REMOTE_PATH,
+                        mode: 'overwrite',
+                        autorename: false,
+                        mute: true
+                    }),
+                    'Content-Type': 'application/octet-stream'
+                },
+                body: content
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+            let ts = new Date().toLocaleString('bn-BD');
+            localStorage.setItem('dbxLastSync', ts);
+            dbxUpdateStatus('online', 'সর্বশেষ sync: ' + ts);
+            dbxShowLastSync();
+            dbxShowProgress('✅ আপলোড সম্পন্ন — ' + ts);
+            if (!silent) alert('✅ Dropbox-এ সফলভাবে আপলোড হয়েছে!');
+        } catch (err) {
+            dbxUpdateStatus('error', 'Sync ব্যর্থ: ' + err.message);
+            dbxShowProgress('❌ আপলোড ব্যর্থ: ' + err.message);
+            if (!silent) alert('❌ আপলোড ব্যর্থ: ' + err.message);
+        }
+    }
+
+    async function dbxPull(silent = false) {
+        if (!dbxToken) { if(!silent) alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        if (!silent && !confirm('Dropbox থেকে ডাটা নামিয়ে লোকাল ডাটার সাথে merge করা হবে। কোনো ডাটা মুছে যাবে না। চালিয়ে যাবেন?')) return;
+        dbxUpdateStatus('syncing', 'ডাউনলোড হচ্ছে...');
+        dbxShowProgress('⬇️ Dropbox থেকে ডাউনলোড হচ্ছে...');
+        try {
+            let res = await dbxApi('https://content.dropboxapi.com/2/files/download', {
+                method: 'POST',
+                headers: {
+                    'Dropbox-API-Arg': JSON.stringify({ path: DROPBOX_REMOTE_PATH })
+                }
+            });
+            if (res.status === 409) {
+                dbxUpdateStatus('online', 'রিমোটে কোনো ব্যাকআপ নেই');
+                dbxShowProgress('ℹ️ Dropbox-এ কোনো ব্যাকআপ ফাইল পাওয়া যায়নি। প্রথমে Push করুন।');
+                if (!silent) alert('Dropbox-এ কোনো ব্যাকআপ ফাইল নেই। প্রথমে Push করুন।');
+                return;
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
+            let remoteData = await res.json();
+            dbxMergeRemoteData(remoteData);
+            let ts = new Date().toLocaleString('bn-BD');
+            localStorage.setItem('dbxLastSync', ts);
+            dbxUpdateStatus('online', 'সর্বশেষ sync: ' + ts);
+            dbxShowLastSync();
+            dbxShowProgress('✅ ডাউনলোড + merge সম্পন্ন — ' + ts);
+            if (!silent) alert('✅ Dropbox থেকে সফলভাবে merge হয়েছে!');
+        } catch (err) {
+            dbxUpdateStatus('error', 'Pull ব্যর্থ: ' + err.message);
+            dbxShowProgress('❌ ডাউনলোড ব্যর্থ: ' + err.message);
+            if (!silent) alert('❌ Pull ব্যর্থ: ' + err.message);
+        }
+    }
+
+    function dbxMergeRemoteData(remote) {
+        if (remote.myAssignedBranches && Array.isArray(remote.myAssignedBranches)) {
+            let map = new Map();
+            (myAssignedBranches || []).forEach(b => map.set(b.id, b));
+            remote.myAssignedBranches.forEach(b => { if (!map.has(b.id)) map.set(b.id, b); });
+            myAssignedBranches = sortAlphabetically(Array.from(map.values()));
+            localStorage.setItem('myAssignedBranches', JSON.stringify(myAssignedBranches));
+        }
+
+        if (remote.eventsData) {
+            Object.keys(remote.eventsData).forEach(evtId => {
+                let remoteEvt = remote.eventsData[evtId];
+                if (!eventsData[evtId]) {
+                    eventsData[evtId] = remoteEvt;
+                } else {
+                    let localTracking = eventsData[evtId].tracking || [];
+                    let remoteTracking = remoteEvt.tracking || [];
+                    let map = new Map();
+                    localTracking.forEach(r => map.set(r.id + '|' + r.jamat, r));
+                    remoteTracking.forEach(rr => {
+                        let key = rr.id + '|' + rr.jamat;
+                        if (!map.has(key)) {
+                            map.set(key, rr);
+                        } else {
+                            let lr = map.get(key);
+                            if ((rr.logs || []).length > (lr.logs || []).length) {
+                                map.set(key, rr);
+                            } else if ((rr.logs || []).length === (lr.logs || []).length) {
+                                if (rr.reportStatus !== 'Pending' && lr.reportStatus === 'Pending') map.set(key, rr);
+                            }
+                        }
+                    });
+                    eventsData[evtId].tracking = sortAlphabetically(Array.from(map.values()));
+                    if (remoteEvt.deadline) eventsData[evtId].deadline = remoteEvt.deadline;
+                }
+            });
+            saveEventsToStorage();
+        }
+
+        if (remote.archives && Array.isArray(remote.archives)) {
+            let seen = new Set(archives.map(a => a.id));
+            remote.archives.forEach(a => {
+                if (!seen.has(a.id)) { archives.push(a); seen.add(a.id); }
+            });
+            localStorage.setItem('trackingArchives', JSON.stringify(archives));
+        }
+
+        if (remote.nigranName && !document.getElementById('nigranName').value) {
+            document.getElementById('nigranName').value = remote.nigranName;
+            localStorage.setItem('nigranName', remote.nigranName);
+        }
+
+        populateEventDropdown();
+        syncActiveEventFields();
+        renderTable();
+        renderArchives();
+    }
+
+    async function dbxPushPull() {
+        if (!dbxToken) { alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        await dbxPush(true);
+        await dbxPull(true);
+        alert('✅ Push + Pull উভয়ই সম্পন্ন হয়েছে!');
+    }
+
+    async function dbxCheckRemoteInfo() {
+        if (!dbxToken) { alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        try {
+            let res = await dbxApi('https://api.dropboxapi.com/2/files/get_metadata', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ path: DROPBOX_REMOTE_PATH })
+            });
+            if (res.status === 409) {
+                document.getElementById('dbxRemoteInfo').style.display = 'block';
+                document.getElementById('dbxRemoteInfo').innerHTML = 'ℹ️ Dropbox-এ এখনো কোনো ব্যাকআপ ফাইল নেই।';
+                return;
+            }
+            let meta = await res.json();
+            let sz = (meta.size / 1024).toFixed(1);
+            let mod = new Date(meta.server_modified).toLocaleString('bn-BD');
+            document.getElementById('dbxRemoteInfo').style.display = 'block';
+            document.getElementById('dbxRemoteInfo').innerHTML =
+                `📄 <strong>রিমোট ফাইল:</strong> ${meta.name}<br>` +
+                `📦 <strong>সাইজ:</strong> ${sz} KB<br>` +
+                `🕒 <strong>সর্বশেষ আপডেট:</strong> ${mod}`;
+        } catch (err) {
+            document.getElementById('dbxRemoteInfo').style.display = 'block';
+            document.getElementById('dbxRemoteInfo').innerHTML = '❌ তথ্য আনতে ব্যর্থ: ' + err.message;
+        }
+    }
+
+    function dbxShowProgress(msg) {
+        let el = document.getElementById('dbxProgress');
+        if (!el) return;
+        el.innerText = msg;
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 6000);
+    }
+
+    function dbxShowLastSync() {
+        let el = document.getElementById('dbxLastSync');
+        if (!el) return;
+        let ts = localStorage.getItem('dbxLastSync');
+        el.innerText = ts ? '🕒 সর্বশেষ sync: ' + ts : 'এখনো sync করা হয়নি';
+    }
+
+    function dbxStartAutoSyncIfEnabled() {
+        let enabled = localStorage.getItem('dbxAutoSync') === '1';
+        let cb = document.getElementById('dbxAutoSync');
+        if (cb) cb.checked = enabled;
+        if (enabled) {
+            if (dbxAutoSyncInterval) clearInterval(dbxAutoSyncInterval);
+            dbxAutoSyncInterval = setInterval(() => {
+                if (dbxToken) dbxPush(true);
+            }, 5 * 60 * 1000);
+        }
+    }
+
+    function toggleAutoSync(on) {
+        localStorage.setItem('dbxAutoSync', on ? '1' : '0');
+        if (dbxAutoSyncInterval) { clearInterval(dbxAutoSyncInterval); dbxAutoSyncInterval = null; }
+        if (on && dbxToken) {
+            dbxAutoSyncInterval = setInterval(() => {
+                if (dbxToken) dbxPush(true);
+            }, 5 * 60 * 1000);
+        }
+    }
 </script>
 
-<!-- Service Worker Registration Script -->
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
