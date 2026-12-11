@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jama'at Phone Call & Report Tracking System v4.3.1</title>
+    <title>Jama'at Phone Call & Report Tracking System v4.3.2</title>
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
@@ -29,7 +29,6 @@
         .accordion-header { cursor: pointer; user-select: none; padding: 12px 15px; background: #eafeea; border: 1px solid #bdf1bd; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #1e4620; font-size: 13px; }
         .accordion-content { display: none; background: var(--light); padding: 15px; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; margin-top: -21px; margin-bottom: 20px; }
 
-        /* === v4.3.1: 2-column layout for control panel (backup | dropbox) === */
         .control-grid {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
@@ -231,12 +230,8 @@
 
 <div class="container">
     <h1>🕌 জামাত ফোন কল ও রিপোর্ট ট্র্যাকিং সিস্টেম</h1>
-    <div class="version-tag">Version 4.3.1 (Offline PWA + Dropbox Sync)</div>
+    <div class="version-tag">Version 4.3.2 (Offline PWA + Dropbox Sync)</div>
 
-    <!-- ============================================================
-         সেকশন ১: সিস্টেম কন্ট্রোল, ডাটা ব্যাকআপ + Dropbox সিঙ্ক
-         (একই অ্যাকর্ডিয়নের ভেতরে, ২ কলাম লেআউট)
-         ============================================================ -->
     <div class="accordion-header no-print" onclick="toggleAccordion('accordionContent','accordionBtn')">
         <span>⚙️ ১. সিস্টেম কন্ট্রোল, ডাটা ব্যাকআপ ও Dropbox সিঙ্ক (এখানে ক্লিক করুন)</span>
         <button class="btn btn-outline btn-sm" id="accordionBtn" style="background:white; border-color:#bdf1bd; color:#1e4620;">দেখুন 🔽</button>
@@ -245,7 +240,6 @@
     <div class="accordion-content no-print" id="accordionContent">
         <div class="control-grid">
 
-            <!-- ========== বাম কলাম: লোকাল ব্যাকআপ + CSV ========== -->
             <div class="control-card">
                 <div class="card-title">💾 লোকাল ডাটা ব্যাকআপ / ইমপোর্ট</div>
 
@@ -302,7 +296,6 @@
                 </div>
             </div>
 
-            <!-- ========== ডান কলাম: Dropbox সিঙ্ক ========== -->
             <div class="control-card dbx-card">
                 <div class="card-title">☁️ Dropbox সিঙ্ক (Push / Pull)</div>
 
@@ -316,7 +309,6 @@
                 </div>
 
                 <div id="dbxConfigured">
-                    <!-- Status -->
                     <div class="flex-group" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                         <div class="sync-status">
                             <span class="dot" id="dbxStatusDot"></span>
@@ -328,7 +320,6 @@
                         </div>
                     </div>
 
-                    <!-- Sync Controls -->
                     <div id="dbxSyncControls" style="display:none;">
                         <div class="flex-group" style="margin-top:10px;">
                             <button class="btn btn-success btn-sm" onclick="dbxPush()">⬆️ Push</button>
@@ -352,7 +343,6 @@
         </div>
     </div>
 
-    <!-- ========== STICKY CONTROLLER ========== -->
     <div class="sticky-wrapper">
         <div class="sticky-row">
             <div class="form-control" style="flex: 1; min-width: 140px;">
@@ -465,7 +455,6 @@
     </div>
 </div>
 
-<!-- কাস্টম কল লগ মডাল -->
 <div id="timePickerModal" class="modal-overlay no-print">
     <div class="modal-content">
         <h3>📅 কল করার কাস্টম সময় (১২ ঘণ্টা)</h3>
@@ -492,7 +481,6 @@
     </div>
 </div>
 
-<!-- রিপোর্ট ডেট মডাল -->
 <div id="reportDatePickerModal" class="modal-overlay no-print">
     <div class="modal-content">
         <h3>📅 রিপোর্ট রিসিভের কাস্টম তারিখ</h3>
@@ -507,7 +495,7 @@
 
 <script>
     // ============================================================
-    // 🟢 DROPBOX SYNC CONFIG (v4.3.1 — আপনার তথ্য বসানো)
+    // 🟢 DROPBOX SYNC CONFIG (v4.3.2 — PKCE সরানো হয়েছে)
     // ============================================================
     const DROPBOX_APP_KEY = "41e79u0653gfksw";
     const DROPBOX_REDIRECT_URI = "https://jpcrt.netlify.app/";
@@ -1137,7 +1125,7 @@
         let url = URL.createObjectURL(blob);
         let a = document.createElement('a');
         a.href = url;
-        a.download = `Tracking_System_v4_3_1_Backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `Tracking_System_v4_3_2_Backup_${new Date().toISOString().split('T')[0]}.json`;
         a.click();
     }
 
@@ -1200,7 +1188,7 @@
     }
 
     // ============================================================
-    // ☁️ DROPBOX SYNC IMPLEMENTATION (v4.3.1)
+    // ☁️ DROPBOX SYNC (v4.3.2 — PKCE প্যারামিটার সম্পূর্ণ সরানো)
     // ============================================================
 
     function dbxInit() {
@@ -1230,7 +1218,6 @@
             } catch(e) { dbxLogout(true); }
         }
 
-        // OAuth callback handling
         let hash = window.location.hash;
         if (hash && hash.includes('access_token')) {
             let params = new URLSearchParams(hash.substring(1));
@@ -1264,40 +1251,18 @@
         lbl.innerText = text;
     }
 
+    // ✅ ঠিক করা ফাংশন — PKCE প্যারামিটার সরানো হয়েছে
     function dbxLogin() {
         if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY === "YOUR_DROPBOX_APP_KEY_HERE") {
             alert('আগে কোডে DROPBOX_APP_KEY সেট করুন।');
             return;
         }
-        let verifier = dbxRandomString(64);
-        dbxSha256(verifier).then(challenge => {
-            localStorage.setItem('dbxCodeVerifier', verifier);
-            let url = 'https://www.dropbox.com/oauth2/authorize'
-                + '?client_id=' + encodeURIComponent(DROPBOX_APP_KEY)
-                + '&response_type=token'
-                + '&redirect_uri=' + encodeURIComponent(DROPBOX_REDIRECT_URI)
-                + '&scope=' + encodeURIComponent(DROPBOX_SCOPES)
-                + '&code_challenge=' + challenge
-                + '&code_challenge_method=S256';
-            window.location.href = url;
-        });
-    }
-
-    function dbxRandomString(len) {
-        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
-        let out = '';
-        let arr = new Uint8Array(len);
-        crypto.getRandomValues(arr);
-        for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
-        return out;
-    }
-
-    function dbxSha256(str) {
-        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(buf => {
-            let arr = Array.from(new Uint8Array(buf));
-            return btoa(String.fromCharCode.apply(null, arr))
-                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        });
+        let url = 'https://www.dropbox.com/oauth2/authorize'
+            + '?client_id=' + encodeURIComponent(DROPBOX_APP_KEY)
+            + '&response_type=token'
+            + '&redirect_uri=' + encodeURIComponent(DROPBOX_REDIRECT_URI)
+            + '&scope=' + encodeURIComponent(DROPBOX_SCOPES);
+        window.location.href = url;
     }
 
     function dbxLogout(silent) {
@@ -1334,7 +1299,7 @@
         dbxShowProgress('⬆️ Dropbox-এ আপলোড হচ্ছে...');
         try {
             let backupData = {
-                schemaVersion: '4.3.1',
+                schemaVersion: '4.3.2',
                 pushedAt: new Date().toISOString(),
                 nigranName: document.getElementById('nigranName').value,
                 myAssignedBranches: myAssignedBranches,
