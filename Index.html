@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jama'at Phone Call & Report Tracking System v4.3.2</title>
+    <title>Jama'at Phone Call & Report Tracking System v4.3.3</title>
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
@@ -29,36 +29,10 @@
         .accordion-header { cursor: pointer; user-select: none; padding: 12px 15px; background: #eafeea; border: 1px solid #bdf1bd; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #1e4620; font-size: 13px; }
         .accordion-content { display: none; background: var(--light); padding: 15px; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; margin-top: -21px; margin-bottom: 20px; }
 
-        .control-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 15px;
-            align-items: stretch;
-        }
-        .control-card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            min-height: 100px;
-        }
-        .control-card.dbx-card {
-            background: linear-gradient(180deg, #f5faff 0%, #e6f2ff 100%);
-            border-color: #b3d9ff;
-        }
-        .control-card .card-title {
-            font-weight: bold;
-            color: var(--primary);
-            font-size: 13px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .control-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 15px; align-items: stretch; }
+        .control-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 100px; }
+        .control-card.dbx-card { background: linear-gradient(180deg, #f5faff 0%, #e6f2ff 100%); border-color: #b3d9ff; }
+        .control-card .card-title { font-weight: bold; color: var(--primary); font-size: 13px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
         .control-card.dbx-card .card-title { color: #0050a0; border-bottom-color: #b3d9ff; }
 
         .sync-status { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #e2e8f0; border-radius: 6px; font-size: 12px; font-weight: bold; }
@@ -71,18 +45,7 @@
         .dbx-warn-box { background:#fff8e1; border:2px solid #ffc107; padding:12px; border-radius:8px; font-size:12px; line-height:1.6; color:#856404; }
         .dbx-warn-box a { color:#0050a0; font-weight:bold; }
 
-        .sticky-wrapper {
-            position: -webkit-sticky;
-            position: sticky;
-            top: 5px;
-            z-index: 999;
-            background: #fcfcfc;
-            box-shadow: 0 10px 25px -5px rgba(27, 54, 93, 0.3);
-            border: 2px solid var(--primary);
-            border-radius: 8px;
-            margin-bottom: 20px;
-            padding: 12px;
-        }
+        .sticky-wrapper { position: -webkit-sticky; position: sticky; top: 5px; z-index: 999; background: #fcfcfc; box-shadow: 0 10px 25px -5px rgba(27, 54, 93, 0.3); border: 2px solid var(--primary); border-radius: 8px; margin-bottom: 20px; padding: 12px; }
         .sticky-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
         .sticky-divider { height: 1px; background: var(--border); margin: 10px 0; }
 
@@ -109,11 +72,7 @@
         .btn:hover { opacity: 0.9; transform: translateY(-1px); }
         .btn-outline:disabled { background: #e2e8f0; color: #a0aec0; border-color: #cbd5e1; cursor: not-allowed; transform: none; opacity: 0.7; }
 
-        .nav-arrow-btn {
-            background: var(--primary); color: white; border: none; border-radius: 6px;
-            width: 36px; height: 36px; font-size: 16px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; transition: background 0.2s;
-        }
+        .nav-arrow-btn { background: var(--primary); color: white; border: none; border-radius: 6px; width: 36px; height: 36px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
         .nav-arrow-btn:hover { background: #2c4d7c; }
 
         .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: var(--primary); background: #e2e8f0; padding: 8px 12px; border-radius: 6px; cursor: pointer; margin-top: 10px;}
@@ -128,18 +87,9 @@
         .kpi-num { font-size: 18px; font-weight: bold; margin-top: 5px; }
         .kpi-title { font-size: 11px; font-weight: 600; color: var(--secondary); }
 
-        .sticky-filter-card {
-            background: #e2e8f0; padding: 4px 12px; border-radius: 6px;
-            display: flex; align-items: center; gap: 10px; font-weight: bold;
-            color: var(--primary); font-size: 13px;
-        }
+        .sticky-filter-card { background: #e2e8f0; padding: 4px 12px; border-radius: 6px; display: flex; align-items: center; gap: 10px; font-weight: bold; color: var(--primary); font-size: 13px; }
 
-        .print-filter-info-block {
-            display: none; background: #f1f5f9; border: 1px solid var(--border);
-            padding: 10px 14px; border-radius: 6px; margin-bottom: 15px;
-            font-size: 14px; font-weight: bold; color: var(--primary);
-            box-shadow: inset 3px 0 0 var(--primary);
-        }
+        .print-filter-info-block { display: none; background: #f1f5f9; border: 1px solid var(--border); padding: 10px 14px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; font-weight: bold; color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
 
         .mapping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
         .table-responsive { overflow-x: auto; margin-top: 5px; }
@@ -179,9 +129,7 @@
         .print-status-text { display: none; font-weight: bold; font-size: 13px; text-align: center; width: 100%; }
         .print-remarks-text { display: none; font-size: 13.5px; line-height: 1.4; word-break: break-word; white-space: pre-line; }
 
-        @media (max-width: 900px) {
-            .control-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 900px) { .control-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             body { padding: 6px; }
             .container { padding: 10px; }
@@ -195,11 +143,7 @@
             .sticky-row { flex-direction: column; align-items: stretch; gap: 10px; }
             .sticky-row .flex-group { width: 100%; justify-content: space-between; }
             .sticky-action-buttons { width: 100%; justify-content: flex-end; margin-top: 5px; }
-            .sticky-row:last-child .flex-group {
-                overflow-x: auto; white-space: nowrap; flex-wrap: nowrap;
-                padding-bottom: 5px; width: 100%; justify-content: flex-start;
-                -webkit-overflow-scrolling: touch;
-            }
+            .sticky-row:last-child .flex-group { overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; padding-bottom: 5px; width: 100%; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
             .sticky-row:last-child .flex-group::-webkit-scrollbar { height: 4px; }
             .sticky-row:last-child .flex-group::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
             .btn-sm { padding: 6px 12px; flex-shrink: 0; }
@@ -230,7 +174,7 @@
 
 <div class="container">
     <h1>🕌 জামাত ফোন কল ও রিপোর্ট ট্র্যাকিং সিস্টেম</h1>
-    <div class="version-tag">Version 4.3.2 (Offline PWA + Dropbox Sync)</div>
+    <div class="version-tag">Version 4.3.3 (Offline PWA + Dropbox Sync)</div>
 
     <div class="accordion-header no-print" onclick="toggleAccordion('accordionContent','accordionBtn')">
         <span>⚙️ ১. সিস্টেম কন্ট্রোল, ডাটা ব্যাকআপ ও Dropbox সিঙ্ক (এখানে ক্লিক করুন)</span>
@@ -495,12 +439,18 @@
 
 <script>
     // ============================================================
-    // 🟢 DROPBOX SYNC CONFIG (v4.3.2 — PKCE সরানো হয়েছে)
+    // 🟢 DROPBOX SYNC CONFIG (v4.3.3 — PKCE + Refresh Token)
     // ============================================================
     const DROPBOX_APP_KEY = "41e79u0653gfksw";
     const DROPBOX_REDIRECT_URI = "https://jpcrt.netlify.app/";
     const DROPBOX_SCOPES = "files.content.write files.content.read";
     const DROPBOX_REMOTE_PATH = "/tracking_system_backup.json";
+
+    // LocalStorage keys
+    const LS_KEY_VERIFIER = 'dbxCodeVerifier';
+    const LS_KEY_REFRESH  = 'dbxRefreshToken';
+    const LS_KEY_LASTSYNC = 'dbxLastSync';
+    const LS_KEY_AUTOSYNC = 'dbxAutoSync';
 
     let myAssignedBranches = [];
     let eventsData = {};
@@ -511,7 +461,8 @@
     let parsedHeaders = [];
     let parsedRows = [];
     let dbxAutoSyncInterval = null;
-    let dbxToken = null;
+    let dbxAccessToken = null;      // in-memory only
+    let dbxAccessTokenExpiry = 0;   // in-memory only
 
     function sortAlphabetically(arr) {
         if(!arr || !Array.isArray(arr)) return [];
@@ -1125,7 +1076,7 @@
         let url = URL.createObjectURL(blob);
         let a = document.createElement('a');
         a.href = url;
-        a.download = `Tracking_System_v4_3_2_Backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `Tracking_System_v4_3_3_Backup_${new Date().toISOString().split('T')[0]}.json`;
         a.click();
     }
 
@@ -1188,9 +1139,33 @@
     }
 
     // ============================================================
-    // ☁️ DROPBOX SYNC (v4.3.2 — PKCE প্যারামিটার সম্পূর্ণ সরানো)
+    // ☁️ DROPBOX SYNC (v4.3.3 — PKCE + Refresh Token)
+    // ------------------------------------------------------------
+    // আপনার দ্বিতীয় অ্যাপের (Daily Leverage System) সঠিক পদ্ধতি:
+    //   • response_type=code + PKCE (S256)
+    //   • token_access_type=offline → Refresh Token পায়
+    //   • Refresh Token কখনো মেয়াদোত্তীর্ণ হয় না
+    //   • App Secret লাগে না (PKCE-এর সুবিধা)
     // ============================================================
 
+    // ---- PKCE helpers ----
+    function base64UrlEncode(buf) {
+        return btoa(String.fromCharCode.apply(null, new Uint8Array(buf)))
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    async function sha256(str) {
+        const enc = new TextEncoder().encode(str);
+        return crypto.subtle.digest('SHA-256', enc);
+    }
+    async function generatePKCE() {
+        const verifierBytes = new Uint8Array(32);
+        crypto.getRandomValues(verifierBytes);
+        const verifier = base64UrlEncode(verifierBytes);
+        const challenge = base64UrlEncode(await sha256(verifier));
+        return { verifier, challenge };
+    }
+
+    // ---- Init ----
     function dbxInit() {
         if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY === "YOUR_DROPBOX_APP_KEY_HERE") {
             document.getElementById('dbxNotConfigured').style.display = 'block';
@@ -1200,46 +1175,59 @@
         document.getElementById('dbxNotConfigured').style.display = 'none';
         document.getElementById('dbxConfigured').style.display = 'block';
 
-        let saved = localStorage.getItem('dbxToken');
-        if (saved) {
-            try {
-                let t = JSON.parse(saved);
-                if (t.expiresAt && Date.now() < t.expiresAt) {
-                    dbxToken = t;
-                    dbxUpdateStatus('online', 'Dropbox-এ সংযুক্ত');
-                    document.getElementById('dbxSyncControls').style.display = 'block';
-                    document.getElementById('dbxLoginBtn').style.display = 'none';
-                    document.getElementById('dbxLogoutBtn').style.display = 'inline-flex';
-                    dbxStartAutoSyncIfEnabled();
-                    dbxShowLastSync();
-                } else {
-                    dbxLogout(true);
-                }
-            } catch(e) { dbxLogout(true); }
-        }
+        // Handle OAuth callback (?code=...)
+        dbxHandleRedirect().then(() => {
+            dbxRefreshUI();
+            dbxStartAutoSyncIfEnabled();
+        });
+    }
 
-        let hash = window.location.hash;
-        if (hash && hash.includes('access_token')) {
-            let params = new URLSearchParams(hash.substring(1));
-            let token = params.get('access_token');
-            let expiresIn = parseInt(params.get('expires_in') || '14400');
-            if (token) {
-                dbxToken = { access_token: token, expiresAt: Date.now() + (expiresIn * 1000) };
-                localStorage.setItem('dbxToken', JSON.stringify(dbxToken));
-                history.replaceState(null, '', window.location.pathname + window.location.search);
-                dbxUpdateStatus('online', 'Dropbox-এ সংযুক্ত');
-                document.getElementById('dbxSyncControls').style.display = 'block';
-                document.getElementById('dbxLoginBtn').style.display = 'none';
-                document.getElementById('dbxLogoutBtn').style.display = 'inline-flex';
-                dbxShowLastSync();
-                alert('Dropbox লগইন সফল হয়েছে! ✅');
+    async function dbxHandleRedirect() {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has('code')) return;
+        const code = params.get('code');
+        const verifier = localStorage.getItem(LS_KEY_VERIFIER);
+        if (!verifier) {
+            alert('PKCE verifier পাওয়া যায়নি। আবার লগইন করুন।');
+            return;
+        }
+        dbxUpdateStatus('syncing', 'টোকেন এক্সচেঞ্জ হচ্ছে...');
+        try {
+            const body = new URLSearchParams();
+            body.set('code', code);
+            body.set('grant_type', 'authorization_code');
+            body.set('client_id', DROPBOX_APP_KEY);
+            body.set('redirect_uri', DROPBOX_REDIRECT_URI);
+            body.set('code_verifier', verifier);
+
+            const resp = await fetch('https://api.dropboxapi.com/oauth2/token', {
+                method: 'POST',
+                body: body
+            });
+            if (!resp.ok) {
+                const txt = await resp.text();
+                throw new Error('Token exchange failed: ' + resp.status + ' ' + txt);
             }
-        }
-
-        if (hash && hash.includes('error')) {
-            let params = new URLSearchParams(hash.substring(1));
-            let err = params.get('error_description') || params.get('error');
-            dbxUpdateStatus('error', 'লগইন ব্যর্থ: ' + err);
+            const data = await resp.json();
+            if (data.refresh_token) {
+                localStorage.setItem(LS_KEY_REFRESH, data.refresh_token);
+            } else {
+                throw new Error('Refresh token পাওয়া যায়নি');
+            }
+            // Access token memory-তে রাখি
+            if (data.access_token) {
+                dbxAccessToken = data.access_token;
+                dbxAccessTokenExpiry = Date.now() + ((data.expires_in || 14400) * 1000);
+            }
+            localStorage.removeItem(LS_KEY_VERIFIER);
+            // URL পরিষ্কার করি
+            history.replaceState({}, document.title, window.location.pathname);
+            dbxUpdateStatus('online', 'Dropbox সংযুক্ত হয়েছে');
+            dbxRefreshUI();
+            alert('✅ Dropbox সফলভাবে সংযুক্ত হয়েছে!\nএখন থেকে আর কখনো লগইন করতে হবে না।');
+        } catch (e) {
+            dbxUpdateStatus('error', 'Auth ব্যর্থ: ' + e.message);
+            alert('❌ Auth ব্যর্থ: ' + e.message);
         }
     }
 
@@ -1251,55 +1239,139 @@
         lbl.innerText = text;
     }
 
-    // ✅ ঠিক করা ফাংশন — PKCE প্যারামিটার সরানো হয়েছে
-    function dbxLogin() {
-        if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY === "YOUR_DROPBOX_APP_KEY_HERE") {
-            alert('আগে কোডে DROPBOX_APP_KEY সেট করুন।');
-            return;
-        }
-        let url = 'https://www.dropbox.com/oauth2/authorize'
-            + '?client_id=' + encodeURIComponent(DROPBOX_APP_KEY)
-            + '&response_type=token'
-            + '&redirect_uri=' + encodeURIComponent(DROPBOX_REDIRECT_URI)
-            + '&scope=' + encodeURIComponent(DROPBOX_SCOPES);
-        window.location.href = url;
-    }
-
-    function dbxLogout(silent) {
-        dbxToken = null;
-        localStorage.removeItem('dbxToken');
-        if (!silent) {
-            if (dbxAutoSyncInterval) { clearInterval(dbxAutoSyncInterval); dbxAutoSyncInterval = null; }
-            document.getElementById('dbxSyncControls').style.display = 'none';
-            document.getElementById('dbxLoginBtn').style.display = 'inline-flex';
-            document.getElementById('dbxLogoutBtn').style.display = 'none';
-            document.getElementById('dbxAutoSync').checked = false;
+    function dbxRefreshUI() {
+        const hasRefresh = !!localStorage.getItem(LS_KEY_REFRESH);
+        const controls = document.getElementById('dbxSyncControls');
+        const loginBtn = document.getElementById('dbxLoginBtn');
+        const logoutBtn = document.getElementById('dbxLogoutBtn');
+        if (hasRefresh) {
+            controls.style.display = 'block';
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-flex';
+            const ts = localStorage.getItem(LS_KEY_LASTSYNC);
+            dbxUpdateStatus('online', ts ? ('সংযুক্ত · সর্বশেষ sync: ' + ts) : 'সংযুক্ত');
+            dbxShowLastSync();
+        } else {
+            controls.style.display = 'none';
+            loginBtn.style.display = 'inline-flex';
+            logoutBtn.style.display = 'none';
             dbxUpdateStatus('', 'লগইন করা হয়নি');
         }
     }
 
-    async function dbxApi(endpoint, options = {}) {
-        if (!dbxToken || Date.now() >= (dbxToken.expiresAt || 0)) {
-            dbxLogout();
-            throw new Error('টোকেন এক্সপায়ার হয়েছে। আবার লগইন করুন।');
+    function dbxShowLastSync() {
+        let el = document.getElementById('dbxLastSync');
+        if (!el) return;
+        let ts = localStorage.getItem(LS_KEY_LASTSYNC);
+        el.innerText = ts ? '🕒 সর্বশেষ sync: ' + ts : 'এখনো sync করা হয়নি';
+    }
+
+    function dbxShowProgress(msg) {
+        let el = document.getElementById('dbxProgress');
+        if (!el) return;
+        el.innerText = msg;
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 6000);
+    }
+
+    // ---- Login ----
+    async function dbxLogin() {
+        if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY === "YOUR_DROPBOX_APP_KEY_HERE") {
+            alert('আগে কোডে DROPBOX_APP_KEY সেট করুন।');
+            return;
         }
-        let headers = options.headers || {};
-        headers['Authorization'] = 'Bearer ' + dbxToken.access_token;
-        let res = await fetch(endpoint, { ...options, headers });
+        try {
+            const { verifier, challenge } = await generatePKCE();
+            localStorage.setItem(LS_KEY_VERIFIER, verifier);
+            const url = new URL('https://www.dropbox.com/oauth2/authorize');
+            url.searchParams.set('client_id', DROPBOX_APP_KEY);
+            url.searchParams.set('response_type', 'code');
+            url.searchParams.set('code_challenge', challenge);
+            url.searchParams.set('code_challenge_method', 'S256');
+            url.searchParams.set('redirect_uri', DROPBOX_REDIRECT_URI);
+            url.searchParams.set('token_access_type', 'offline');
+            url.searchParams.set('scope', DROPBOX_SCOPES);
+            window.location.href = url.toString();
+        } catch (e) {
+            alert('লগইন ব্যর্থ: ' + e.message);
+        }
+    }
+
+    function dbxLogout() {
+        if (!confirm('Dropbox সংযোগ বিচ্ছিন্ন করবেন? লোকাল ডাটা থাকবে।')) return;
+        localStorage.removeItem(LS_KEY_REFRESH);
+        localStorage.removeItem(LS_KEY_LASTSYNC);
+        localStorage.removeItem(LS_KEY_VERIFIER);
+        dbxAccessToken = null;
+        dbxAccessTokenExpiry = 0;
+        if (dbxAutoSyncInterval) { clearInterval(dbxAutoSyncInterval); dbxAutoSyncInterval = null; }
+        localStorage.removeItem(LS_KEY_AUTOSYNC);
+        const cb = document.getElementById('dbxAutoSync');
+        if (cb) cb.checked = false;
+        dbxRefreshUI();
+        alert('সংযোগ বিচ্ছিন্ন হয়েছে।');
+    }
+
+    // ---- Token management (auto-refresh) ----
+    async function dbxGetAccessToken(forceRefresh = false) {
+        // Memory-তে টোকেন থাকলে এবং মেয়াদ শেষ না হলে সেটাই ব্যবহার করি
+        if (!forceRefresh && dbxAccessToken && Date.now() < dbxAccessTokenExpiry - 60000) {
+            return dbxAccessToken;
+        }
+        const refresh = localStorage.getItem(LS_KEY_REFRESH);
+        if (!refresh) throw new Error('Refresh token নেই — আবার লগইন করুন');
+
+        const body = new URLSearchParams();
+        body.set('grant_type', 'refresh_token');
+        body.set('refresh_token', refresh);
+        body.set('client_id', DROPBOX_APP_KEY);
+
+        const resp = await fetch('https://api.dropboxapi.com/oauth2/token', {
+            method: 'POST',
+            body: body
+        });
+        if (!resp.ok) {
+            const txt = await resp.text();
+            // Refresh token-ও যদি অবৈধ হয়, logout করি
+            if (resp.status === 400 || resp.status === 401) {
+                localStorage.removeItem(LS_KEY_REFRESH);
+                dbxRefreshUI();
+                throw new Error('Refresh token অবৈধ। আবার লগইন করুন।');
+            }
+            throw new Error('Token refresh failed: ' + resp.status + ' ' + txt);
+        }
+        const data = await resp.json();
+        dbxAccessToken = data.access_token;
+        dbxAccessTokenExpiry = Date.now() + ((data.expires_in || 14400) * 1000);
+        return dbxAccessToken;
+    }
+
+    // ---- API helper ----
+    async function dbxApi(endpoint, options = {}) {
+        let token = await dbxGetAccessToken();
+        let headers = Object.assign({}, options.headers || {});
+        headers['Authorization'] = 'Bearer ' + token;
+        let res = await fetch(endpoint, Object.assign({}, options, { headers }));
+        // 401 এলে একবার force-refresh করে চেষ্টা করি
         if (res.status === 401) {
-            dbxLogout();
-            throw new Error('Unauthorized - আবার লগইন করুন');
+            token = await dbxGetAccessToken(true);
+            headers['Authorization'] = 'Bearer ' + token;
+            res = await fetch(endpoint, Object.assign({}, options, { headers }));
         }
         return res;
     }
 
+    // ---- Push ----
     async function dbxPush(silent = false) {
-        if (!dbxToken) { if(!silent) alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        if (!localStorage.getItem(LS_KEY_REFRESH)) {
+            if (!silent) alert('আগে Dropbox-এ লগইন করুন।');
+            return;
+        }
         dbxUpdateStatus('syncing', 'আপলোড হচ্ছে...');
         dbxShowProgress('⬆️ Dropbox-এ আপলোড হচ্ছে...');
         try {
             let backupData = {
-                schemaVersion: '4.3.2',
+                schemaVersion: '4.3.3',
                 pushedAt: new Date().toISOString(),
                 nigranName: document.getElementById('nigranName').value,
                 myAssignedBranches: myAssignedBranches,
@@ -1323,7 +1395,7 @@
             });
             if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
             let ts = new Date().toLocaleString('bn-BD');
-            localStorage.setItem('dbxLastSync', ts);
+            localStorage.setItem(LS_KEY_LASTSYNC, ts);
             dbxUpdateStatus('online', 'সর্বশেষ sync: ' + ts);
             dbxShowLastSync();
             dbxShowProgress('✅ আপলোড সম্পন্ন — ' + ts);
@@ -1335,8 +1407,12 @@
         }
     }
 
+    // ---- Pull ----
     async function dbxPull(silent = false) {
-        if (!dbxToken) { if(!silent) alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        if (!localStorage.getItem(LS_KEY_REFRESH)) {
+            if (!silent) alert('আগে Dropbox-এ লগইন করুন।');
+            return;
+        }
         if (!silent && !confirm('Dropbox থেকে ডাটা নামিয়ে লোকাল ডাটার সাথে merge করা হবে। কোনো ডাটা মুছে যাবে না। চালিয়ে যাবেন?')) return;
         dbxUpdateStatus('syncing', 'ডাউনলোড হচ্ছে...');
         dbxShowProgress('⬇️ Dropbox থেকে ডাউনলোড হচ্ছে...');
@@ -1357,7 +1433,7 @@
             let remoteData = await res.json();
             dbxMergeRemoteData(remoteData);
             let ts = new Date().toLocaleString('bn-BD');
-            localStorage.setItem('dbxLastSync', ts);
+            localStorage.setItem(LS_KEY_LASTSYNC, ts);
             dbxUpdateStatus('online', 'সর্বশেষ sync: ' + ts);
             dbxShowLastSync();
             dbxShowProgress('✅ ডাউনলোড + merge সম্পন্ন — ' + ts);
@@ -1428,14 +1504,14 @@
     }
 
     async function dbxPushPull() {
-        if (!dbxToken) { alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        if (!localStorage.getItem(LS_KEY_REFRESH)) { alert('আগে Dropbox-এ লগইন করুন।'); return; }
         await dbxPush(true);
         await dbxPull(true);
         alert('✅ Push + Pull উভয়ই সম্পন্ন হয়েছে!');
     }
 
     async function dbxCheckRemoteInfo() {
-        if (!dbxToken) { alert('আগে Dropbox-এ লগইন করুন।'); return; }
+        if (!localStorage.getItem(LS_KEY_REFRESH)) { alert('আগে Dropbox-এ লগইন করুন।'); return; }
         try {
             let res = await dbxApi('https://api.dropboxapi.com/2/files/get_metadata', {
                 method: 'POST',
@@ -1447,6 +1523,7 @@
                 document.getElementById('dbxRemoteInfo').innerHTML = 'ℹ️ Dropbox-এ এখনো কোনো ব্যাকআপ ফাইল নেই।';
                 return;
             }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             let meta = await res.json();
             let sz = (meta.size / 1024).toFixed(1);
             let mod = new Date(meta.server_modified).toLocaleString('bn-BD');
@@ -1461,39 +1538,24 @@
         }
     }
 
-    function dbxShowProgress(msg) {
-        let el = document.getElementById('dbxProgress');
-        if (!el) return;
-        el.innerText = msg;
-        el.style.display = 'block';
-        setTimeout(() => { el.style.display = 'none'; }, 6000);
-    }
-
-    function dbxShowLastSync() {
-        let el = document.getElementById('dbxLastSync');
-        if (!el) return;
-        let ts = localStorage.getItem('dbxLastSync');
-        el.innerText = ts ? '🕒 সর্বশেষ sync: ' + ts : 'এখনো sync করা হয়নি';
-    }
-
     function dbxStartAutoSyncIfEnabled() {
-        let enabled = localStorage.getItem('dbxAutoSync') === '1';
+        let enabled = localStorage.getItem(LS_KEY_AUTOSYNC) === '1';
         let cb = document.getElementById('dbxAutoSync');
         if (cb) cb.checked = enabled;
-        if (enabled) {
+        if (enabled && localStorage.getItem(LS_KEY_REFRESH)) {
             if (dbxAutoSyncInterval) clearInterval(dbxAutoSyncInterval);
             dbxAutoSyncInterval = setInterval(() => {
-                if (dbxToken) dbxPush(true);
+                if (localStorage.getItem(LS_KEY_REFRESH)) dbxPush(true);
             }, 5 * 60 * 1000);
         }
     }
 
     function toggleAutoSync(on) {
-        localStorage.setItem('dbxAutoSync', on ? '1' : '0');
+        localStorage.setItem(LS_KEY_AUTOSYNC, on ? '1' : '0');
         if (dbxAutoSyncInterval) { clearInterval(dbxAutoSyncInterval); dbxAutoSyncInterval = null; }
-        if (on && dbxToken) {
+        if (on && localStorage.getItem(LS_KEY_REFRESH)) {
             dbxAutoSyncInterval = setInterval(() => {
-                if (dbxToken) dbxPush(true);
+                if (localStorage.getItem(LS_KEY_REFRESH)) dbxPush(true);
             }, 5 * 60 * 1000);
         }
     }
